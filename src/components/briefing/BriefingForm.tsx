@@ -76,7 +76,7 @@ const styles = {
 } as const;
 
 const ENDPOINT = "/api/briefing";
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 65_000; // acima do limite da rota /api/briefing (55 s)
 const DRAFT_KEY = "b2byte-briefing-draft";
 
 function cx(...names: Array<string | false | undefined>) {
@@ -526,7 +526,7 @@ export function BriefingForm() {
             <div className={styles.loader} aria-hidden="true" />
             <strong className={styles.overlayTitle}>Enviando suas informações</strong>
             <p className={styles.overlayText}>
-              Estamos encaminhando seu briefing para nossa equipe. Isso leva só alguns segundos.
+              Estamos encaminhando seu briefing para nossa equipe. Isso pode levar alguns segundos.
             </p>
             <span className={styles.overlayCode} aria-hidden="true">
               B2byte / secure transfer

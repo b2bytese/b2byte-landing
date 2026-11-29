@@ -14,7 +14,10 @@ import { createRateLimiter, extractClientIp } from "@/lib/rate-limit";
  */
 
 const MAX_PAYLOAD_BYTES = 16_000;
-const UPSTREAM_TIMEOUT_MS = 15_000;
+// O backend no plano free do Render "dorme" sem uso e leva até ~50 s para acordar.
+const UPSTREAM_TIMEOUT_MS = 55_000;
+
+export const maxDuration = 60;
 
 const briefingRateLimiter = createRateLimiter({
   windowMs: 10 * 60_000,
