@@ -2,9 +2,16 @@ import { describe, it, expect } from "vitest";
 import {
   buildWhatsAppUrl,
   resolveInstagramUrl,
+  resolveInstagramTarget,
   formatInstagramHandle,
+  resolveNonEmptyString,
 } from "@/lib/contact-links";
-import { getTeamMembers, getInstagramChannel } from "@/data/contact-links";
+import {
+  getTeamMembers,
+  getInstagramChannel,
+  WEBSITE_CHANNEL,
+} from "@/data/contact-links";
+import { siteConfig } from "@/config/site";
 
 describe("buildWhatsAppUrl", () => {
   it("normaliza telefone com máscara e codifica mensagem em pt-BR", () => {
@@ -69,5 +76,20 @@ describe("contact-links data", () => {
     expect(ig.label).toBe("Instagram");
     expect(ig.handle).toBe("@b2byte.se");
     expect(ig.href).toBe("https://www.instagram.com/b2byte.se/");
+    expect(WEBSITE_CHANNEL.handle).toBe(new URL(siteConfig.url).host);
+  });
+
+  it("ignora strings vazias ao resolver env vars de Instagram e WhatsApp", () => {
+    expect(resolveInstagramTarget("", "@nova.conta")).toEqual({
+      href: "https://www.instagram.com/nova.conta/",
+      handle: "@nova.conta",
+    });
+    expect(resolveInstagramTarget("   ", "   ")).toEqual({
+      href: "https://www.instagram.com/b2byte.se/",
+      handle: "@b2byte.se",
+    });
+    expect(resolveNonEmptyString("   ", "+55 61 994576678")).toBe(
+      "+55 61 994576678"
+    );
   });
 });

@@ -79,6 +79,8 @@ describe("SEO, siteConfig, LGPD e headers de segurança", () => {
     expect(container.textContent).toMatch(/Resend/i);
     expect(container.textContent).toMatch(/transferência internacional/i);
     expect(container.textContent).toMatch(/controlador/i);
+    expect(container.textContent).toMatch(/canais de contato do site/i);
+    expect(container.textContent).not.toMatch(/formulário de contato do site/i);
     expect(privacyMetadata.alternates?.canonical).toBe(
       "/politica-de-privacidade"
     );

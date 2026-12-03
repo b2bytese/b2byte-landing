@@ -16,6 +16,7 @@ interface ContactHubProps {
   teamHeading?: string;
   teamHint?: string;
   channelsHeading?: string;
+  headingLevel?: "h2" | "h3";
 }
 
 export function ContactHub({
@@ -26,17 +27,23 @@ export function ContactHub({
   teamHeading = "01 / Fale com o time",
   teamHint = "WhatsApp direto",
   channelsHeading = "02 / Canais oficiais",
+  headingLevel = "h2",
 }: ContactHubProps) {
+  const Heading = headingLevel;
+
   return (
     <div className="flex flex-col gap-6">
       <div>
         <div className="mb-3 flex items-center justify-between gap-3">
-          <span
-            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.13em] text-[var(--color-lavender)] before:content-['●'] before:text-[8px] before:text-[var(--color-accent)]"
-            aria-hidden="true"
-          >
+          <Heading className="m-0 inline-flex items-center gap-2 font-mono text-[10.5px] font-normal uppercase tracking-[0.13em] text-[var(--color-lavender)]">
+            <span
+              aria-hidden="true"
+              className="text-[8px] text-[var(--color-accent)]"
+            >
+              ●
+            </span>
             {teamHeading}
-          </span>
+          </Heading>
           <span className="font-mono text-[10.5px] text-[var(--color-muted)]">
             {teamHint}
           </span>
@@ -56,12 +63,15 @@ export function ContactHub({
 
       <div className="border-t border-white/[0.08] pt-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <span
-            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.13em] text-[var(--color-lavender)] before:content-['●'] before:text-[8px] before:text-[var(--color-accent)]"
-            aria-hidden="true"
-          >
+          <Heading className="m-0 inline-flex items-center gap-2 font-mono text-[10.5px] font-normal uppercase tracking-[0.13em] text-[var(--color-lavender)]">
+            <span
+              aria-hidden="true"
+              className="text-[8px] text-[var(--color-accent)]"
+            >
+              ●
+            </span>
             {channelsHeading}
-          </span>
+          </Heading>
         </div>
 
         <ul

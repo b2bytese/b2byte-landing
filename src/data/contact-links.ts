@@ -1,7 +1,8 @@
+import { siteConfig } from "@/config/site";
 import {
   buildWhatsAppUrl,
-  formatInstagramHandle,
-  resolveInstagramUrl,
+  resolveInstagramTarget,
+  resolveNonEmptyString,
 } from "@/lib/contact-links";
 
 export interface TeamMemberLink {
@@ -27,7 +28,10 @@ const DEFAULT_TEAM_CONFIG = [
     name: "José Henrique",
     initials: "JH",
     role: "Sócio • B2byte Software Engineering",
-    phone: process.env.NEXT_PUBLIC_WPP_JOSE ?? "+55 61 994576678",
+    phone: resolveNonEmptyString(
+      process.env.NEXT_PUBLIC_WPP_JOSE,
+      "+55 61 994576678"
+    ),
     defaultMessage:
       "Olá José Henrique! Vim pelo site da B2byte e gostaria de conversar sobre um projeto.",
   },
@@ -36,7 +40,10 @@ const DEFAULT_TEAM_CONFIG = [
     name: "Bruno César",
     initials: "BC",
     role: "Sócio • B2byte Software Engineering",
-    phone: process.env.NEXT_PUBLIC_WPP_BRUNO ?? "+55 61 99631-7426",
+    phone: resolveNonEmptyString(
+      process.env.NEXT_PUBLIC_WPP_BRUNO,
+      "+55 61 99631-7426"
+    ),
     defaultMessage:
       "Olá Bruno César! Vim pelo site da B2byte e gostaria de conversar sobre um projeto.",
   },
@@ -45,16 +52,14 @@ const DEFAULT_TEAM_CONFIG = [
     name: "Pedro Henrique",
     initials: "PH",
     role: "Sócio • B2byte Software Engineering",
-    phone: process.env.NEXT_PUBLIC_WPP_PEDRO ?? "+55 61 99839-2552",
+    phone: resolveNonEmptyString(
+      process.env.NEXT_PUBLIC_WPP_PEDRO,
+      "+55 61 99839-2552"
+    ),
     defaultMessage:
       "Olá Pedro Henrique! Vim pelo site da B2byte e gostaria de conversar sobre um projeto.",
   },
 ] as const;
-
-const DEFAULT_INSTAGRAM_RAW =
-  process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
-  process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE ??
-  "@b2byte.se";
 
 export const TEAM_MEMBERS: readonly TeamMemberLink[] = DEFAULT_TEAM_CONFIG.map(
   (member) => ({
@@ -71,10 +76,10 @@ export function getTeamMembers(): TeamMemberLink[] {
 }
 
 export function getInstagramChannel(): ChannelLink {
-  const href =
-    resolveInstagramUrl(DEFAULT_INSTAGRAM_RAW) ??
-    "https://www.instagram.com/b2byte.se/";
-  const handle = formatInstagramHandle(DEFAULT_INSTAGRAM_RAW, "@b2byte.se");
+  const { href, handle } = resolveInstagramTarget(
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+    process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE
+  );
 
   return {
     id: "instagram",
@@ -89,7 +94,7 @@ export function getInstagramChannel(): ChannelLink {
 export const WEBSITE_CHANNEL: ChannelLink = {
   id: "website",
   label: "Site Oficial",
-  handle: "b2byte.com",
+  handle: new URL(siteConfig.url).host,
   description: "Conheça nossas soluções e nosso processo",
   href: "/",
   external: false,

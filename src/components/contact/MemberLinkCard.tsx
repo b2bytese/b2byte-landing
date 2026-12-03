@@ -88,13 +88,15 @@ export function MemberLinkCard({
 
   if (!member.href) {
     return (
-      <div
+      <button
+        type="button"
+        disabled
         aria-disabled="true"
         className={cn(CARD_BASE_CLASSES, "cursor-not-allowed opacity-70")}
         style={cardBackground}
       >
         {innerContent}
-      </div>
+      </button>
     );
   }
 

@@ -111,12 +111,12 @@ export default function PrivacyPage() {
         <p>
           Para exercer seus direitos ou tirar dúvidas sobre esta política, entre
           em contato com o controlador ({siteConfig.name}) indicando o assunto
-          &ldquo;Privacidade / LGPD&rdquo; por meio do{" "}
+          &ldquo;Privacidade / LGPD&rdquo; por meio dos{" "}
           <Link
             href="/#contato"
             className="underline underline-offset-2 text-[var(--color-brand-text)] hover:text-white"
           >
-            formulário de contato do site
+            canais de contato do site
           </Link>
           {siteConfig.contact.email && (
             <>

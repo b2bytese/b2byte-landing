@@ -1,4 +1,4 @@
-import { resolveInstagramUrl } from "@/lib/contact-links";
+import { resolveInstagramTarget } from "@/lib/contact-links";
 
 const DEFAULT_SITE_URL = "https://b2byte.com.br";
 
@@ -34,12 +34,10 @@ export const siteConfig = {
   social: {
     linkedin: null as string | null,
     github: null as string | null,
-    instagram:
-      resolveInstagramUrl(
-        process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
-          process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE ??
-          "@b2byte.se"
-      ) ?? "https://www.instagram.com/b2byte.se/",
+    instagram: resolveInstagramTarget(
+      process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+      process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE
+    ).href,
   },
 
   nav: [

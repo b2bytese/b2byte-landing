@@ -64,6 +64,7 @@ export function ContactSection() {
                 teamHeading="WhatsApp direto com o time"
                 teamHint="Escolha com quem falar"
                 channelsHeading="Redes"
+                headingLevel="h3"
               />
             </div>
           </div>

@@ -46,7 +46,7 @@ describe("MemberLinkCard", () => {
     expect(screen.queryByRole("link", { name: /Bruno César/i })).toBeNull();
     const disabledCard = screen
       .getByText("Bruno César")
-      .closest("[aria-disabled='true']");
+      .closest("button[disabled][aria-disabled='true']");
     expect(disabledCard).not.toBeNull();
     expect(screen.getByText(/Em breve/i)).toBeTruthy();
   });
@@ -137,9 +137,15 @@ describe("ContactHub", () => {
     expect(screen.getByRole("link", { name: /Instagram/i })).toBeTruthy();
     expect(screen.queryByRole("link", { name: /Site Oficial/i })).toBeNull();
 
-    rerender(<ContactHub showWebsiteLink />);
+    rerender(<ContactHub showWebsiteLink headingLevel="h2" />);
     expect(
       screen.getByRole("link", { name: /Site Oficial/i }).getAttribute("href")
     ).toBe("/");
+    expect(
+      screen.getByRole("heading", { level: 2, name: /01 \/ Fale com o time/i })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /02 \/ Canais oficiais/i })
+    ).toBeTruthy();
   });
 });

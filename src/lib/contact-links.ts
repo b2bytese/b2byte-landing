@@ -62,3 +62,29 @@ export function formatInstagramHandle(
   const [segment] = parsed.pathname.split("/").filter(Boolean);
   return segment ? `@${segment}` : fallback;
 }
+
+export function resolveNonEmptyString(
+  raw: string | null | undefined,
+  fallback: string
+): string {
+  const cleaned = raw?.trim();
+  return cleaned ? cleaned : fallback;
+}
+
+export function resolveInstagramTarget(
+  rawUrl?: string | null,
+  rawHandle?: string | null,
+  defaultHandle = "@b2byte.se"
+): { href: string; handle: string } {
+  const defaultHref =
+    resolveInstagramUrl(defaultHandle) ?? "https://www.instagram.com/b2byte.se/";
+  const resolvedHref =
+    resolveInstagramUrl(rawUrl) ??
+    resolveInstagramUrl(rawHandle) ??
+    defaultHref;
+
+  return {
+    href: resolvedHref,
+    handle: formatInstagramHandle(resolvedHref, defaultHandle),
+  };
+}
