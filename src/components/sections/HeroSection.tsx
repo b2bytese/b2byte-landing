@@ -55,9 +55,9 @@ export function HeroSection() {
           <Image
             src="/images/logo-primary.svg"
             alt="B2byte Software Engineering"
-            width={135}
-            height={57}
-            priority
+            width={182}
+            height={55}
+            preload
           />
         </Link>
 
