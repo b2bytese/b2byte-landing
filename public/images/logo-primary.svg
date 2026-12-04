@@ -40,7 +40,7 @@
   <g data-mark="b2byte-ribbon">
     <!-- Lower lobe back connector (tucked behind foreground diagonal) -->
     <path
-      d="M84 72 L127 97 C134 101 134 111 127 115 L112 123 L74 87 Z"
+      d="M84 72 L127 97 C134 101 134 111 127 115 L114 118 L73 91 Z"
       fill="url(#b2-lower-back)"
     />
 
@@ -74,7 +74,7 @@
 
     <!-- Left vertical spine -->
     <path
-      d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 117 Z"
+      d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 108 Z"
       fill="url(#b2-spine)"
     />
 

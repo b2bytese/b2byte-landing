@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 160" role="img" aria-label="B2byte Software Engineering">
   <!-- Monochrome Isometric Ribbon "B" Mark -->
   <g data-mark="b2byte-ribbon" fill="#F5F7FF">
-    <path d="M84 72 L127 97 C134 101 134 111 127 115 L112 123 L74 87 Z" opacity="0.62"/>
+    <path d="M84 72 L127 97 C134 101 134 111 127 115 L114 118 L73 91 Z" opacity="0.62"/>
     <path d="M127 97 C134 101 134 111 127 115 L77 144 C71 147 64 147 58 144 L44 135 C40 133 40 127 44 125 L55 119 L69 127 L114 101 Z" opacity="0.82"/>
     <path d="M57 22 C63 18 71 18 77 22 L127 51 C132 54 133 60 130 64 L117 72 L67 43 L52 34 C49 32 49 27 57 22 Z" opacity="0.9"/>
-    <path d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 117 Z" opacity="0.76"/>
+    <path d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 108 Z" opacity="0.76"/>
     <path d="M22 104 L115 50 C123 46 132 51 132 60 C132 64 130 68 126 70 L37 121 C29 126 22 120 22 111 Z"/>
   </g>
 

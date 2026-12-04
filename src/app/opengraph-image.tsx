@@ -46,7 +46,7 @@ export default function OpenGraphImage() {
           >
             <svg width="36" height="36" viewBox="0 0 160 160" fill="none">
               <path
-                d="M84 72 L127 97 C134 101 134 111 127 115 L112 123 L74 87 Z"
+                d="M84 72 L127 97 C134 101 134 111 127 115 L114 118 L73 91 Z"
                 fill="#5B3DF5"
               />
               <path
@@ -58,7 +58,7 @@ export default function OpenGraphImage() {
                 fill="#A78BFA"
               />
               <path
-                d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 117 Z"
+                d="M22 47 C22 41 28 38 34 41 L42 46 C44 47 45 50 45 53 L45 104 L22 108 Z"
                 fill="#5046E5"
               />
               <path
