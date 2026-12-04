@@ -41,8 +41,8 @@ export function Navbar() {
           <Image
             src="/images/logo-primary.svg"
             alt="B2byte Software Engineering"
-            width={126}
-            height={54}
+            width={168}
+            height={51}
             preload
           />
         </Link>

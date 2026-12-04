@@ -87,7 +87,7 @@ export function Footer() {
           src="/images/logo-primary.svg"
           alt=""
           width={1050}
-          height={445}
+          height={317}
           className="w-full h-auto"
         />
       </div>
