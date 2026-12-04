@@ -76,6 +76,7 @@ describe("contact-links data", () => {
     expect(ig.label).toBe("Instagram");
     expect(ig.handle).toBe("@b2byte.se");
     expect(ig.href).toBe("https://www.instagram.com/b2byte.se/");
+    expect(WEBSITE_CHANNEL.handle).toBe("b2byte.com");
     expect(WEBSITE_CHANNEL.handle).toBe(new URL(siteConfig.url).host);
   });
 

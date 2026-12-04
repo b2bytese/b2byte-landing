@@ -34,7 +34,7 @@ const validBody = {
 
 function makeRequest(body: unknown, ip: string, headers: Record<string, string> = {}) {
   const raw = typeof body === "string" ? body : JSON.stringify(body);
-  return new Request("https://b2byte.com.br/api/contact", {
+  return new Request("https://b2byte.com/api/contact", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -48,8 +48,8 @@ function makeRequest(body: unknown, ip: string, headers: Record<string, string> 
 describe("POST /api/contact", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.CONTACT_FROM_EMAIL = "noreply@b2byte.com.br";
-    process.env.CONTACT_TO_EMAIL = "contato@b2byte.com.br";
+    process.env.CONTACT_FROM_EMAIL = "noreply@b2byte.com";
+    process.env.CONTACT_TO_EMAIL = "contato@b2byte.com";
     isConfiguredMock.mockReturnValue(true);
     sendMock.mockResolvedValue({ data: { id: "email_123" }, error: null });
   });
@@ -95,7 +95,7 @@ describe("POST /api/contact", () => {
 
   it("retorna 413 quando payload excede 8000 bytes mesmo sem content-length", async () => {
     const hugeBody = JSON.stringify({ ...validBody, message: "a".repeat(9_000) });
-    const req = new Request("https://b2byte.com.br/api/contact", {
+    const req = new Request("https://b2byte.com/api/contact", {
       method: "POST",
       headers: {
         "content-type": "application/json",

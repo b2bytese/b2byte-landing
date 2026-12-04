@@ -1,6 +1,6 @@
 import { resolveInstagramTarget } from "@/lib/contact-links";
 
-const DEFAULT_SITE_URL = "https://b2byte.com.br";
+const DEFAULT_SITE_URL = "https://b2byte.com";
 
 export function resolveSiteUrl(rawUrl?: string): string {
   const cleaned = rawUrl?.trim().replace(/\/+$/, "");

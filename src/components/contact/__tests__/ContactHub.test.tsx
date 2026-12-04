@@ -99,11 +99,11 @@ describe("CopyLinkButton", () => {
       configurable: true,
     });
 
-    render(<CopyLinkButton url="https://b2byte.com.br/link" />);
+    render(<CopyLinkButton url="https://b2byte.com/link" />);
     fireEvent.click(screen.getByRole("button", { name: /Copiar link/i }));
 
     await waitFor(() => {
-      expect(writeText).toHaveBeenCalledWith("https://b2byte.com.br/link");
+      expect(writeText).toHaveBeenCalledWith("https://b2byte.com/link");
       expect(screen.getByText(/Link copiado/i)).toBeTruthy();
     });
   });
@@ -115,7 +115,7 @@ describe("CopyLinkButton", () => {
       configurable: true,
     });
 
-    render(<CopyLinkButton url="https://b2byte.com.br/link" />);
+    render(<CopyLinkButton url="https://b2byte.com/link" />);
     fireEvent.click(screen.getByRole("button", { name: /Copiar link/i }));
 
     await waitFor(() => {

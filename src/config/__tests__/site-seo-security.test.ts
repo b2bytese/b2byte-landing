@@ -16,15 +16,15 @@ describe("SEO, siteConfig, LGPD e headers de segurança", () => {
     ).resolveSiteUrl;
 
     expect(typeof resolveSiteUrl).toBe("function");
-    expect(resolveSiteUrl!("")).toBe("https://b2byte.com.br");
-    expect(resolveSiteUrl!("   ")).toBe("https://b2byte.com.br");
-    expect(resolveSiteUrl!(undefined)).toBe("https://b2byte.com.br");
+    expect(resolveSiteUrl!("")).toBe("https://b2byte.com");
+    expect(resolveSiteUrl!("   ")).toBe("https://b2byte.com");
+    expect(resolveSiteUrl!(undefined)).toBe("https://b2byte.com");
     expect(resolveSiteUrl!(" https://example.com/// ")).toBe(
       "https://example.com"
     );
-    expect(resolveSiteUrl!("b2byte.com.br")).toBe("https://b2byte.com.br");
+    expect(resolveSiteUrl!("b2byte.com")).toBe("https://b2byte.com");
     expect(resolveSiteUrl!("javascript:alert(1)")).toBe(
-      "https://b2byte.com.br"
+      "https://b2byte.com"
     );
   });
 
