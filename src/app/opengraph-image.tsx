@@ -105,7 +105,7 @@ export default function OpenGraphImage() {
             color: "#C7C1FF",
           }}
         >
-          <span>b2byte.com.br</span>
+          <span>b2byte.com</span>
           <span>Brasília, Brasil</span>
         </div>
       </div>

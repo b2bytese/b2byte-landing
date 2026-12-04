@@ -1,4 +1,6 @@
-const DEFAULT_SITE_URL = "https://b2byte.com.br";
+import { resolveInstagramTarget } from "@/lib/contact-links";
+
+const DEFAULT_SITE_URL = "https://b2byte.com";
 
 export function resolveSiteUrl(rawUrl?: string): string {
   const cleaned = rawUrl?.trim().replace(/\/+$/, "");
@@ -32,7 +34,10 @@ export const siteConfig = {
   social: {
     linkedin: null as string | null,
     github: null as string | null,
-    instagram: null as string | null,
+    instagram: resolveInstagramTarget(
+      process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+      process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE
+    ).href,
   },
 
   nav: [
@@ -54,6 +59,7 @@ export const siteConfig = {
       { label: "Nosso processo", href: "/#processo" },
       { label: "FAQ", href: "/#faq" },
       { label: "Contato", href: "/#contato" },
+      { label: "Links", href: "/link" },
       { label: "Política de Privacidade", href: "/politica-de-privacidade" },
     ],
   },

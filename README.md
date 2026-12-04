@@ -21,9 +21,9 @@ cp .env.example .env.local
 | Variável | Descrição | Obrigatória |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Chave da API do Resend para disparo de e-mails | Sim (envio de contato) |
-| `CONTACT_FROM_EMAIL` | Remetente verificado no Resend (ex.: `contato@b2byte.com.br`) | Sim (envio de contato) |
+| `CONTACT_FROM_EMAIL` | Remetente verificado no Resend (ex.: `contato@b2byte.com`) | Sim (envio de contato) |
 | `CONTACT_TO_EMAIL` | Destinatário que receberá os leads do formulário | Sim (envio de contato) |
-| `NEXT_PUBLIC_SITE_URL` | URL canônica do site (padrão: `https://b2byte.com.br`) | Não |
+| `NEXT_PUBLIC_SITE_URL` | URL canônica do site (padrão: `https://b2byte.com`) | Não |
 
 ## Comandos
 
